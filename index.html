@@ -1,0 +1,319 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{background:#171210;background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(70,40,15,0.13) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(70,40,15,0.13) 40px);min-height:600px;padding:22px 28px 50px;font-family:'Courier New',monospace;color:#cba882;border-radius:8px;position:relative}
+.lbl-top{font-size:9px;letter-spacing:5px;text-align:center;color:#7a6650;margin-bottom:8px;text-transform:uppercase}
+.main-title{font-size:30px;text-align:center;color:#cba882;font-family:Georgia,serif;font-weight:normal;letter-spacing:2px}
+.red{color:#b03025}
+.jp{font-size:12px;letter-spacing:7px;text-align:center;color:#7a6650;margin:8px 0}
+.badge-wrap{text-align:center;margin-bottom:14px}
+.badge{border:1px solid #7a6650;padding:3px 16px;font-size:9px;letter-spacing:3px;color:#7a6650}
+.divider{border:none;border-top:1px solid #b03025;margin:8px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#2e1e10;margin-bottom:18px;border-radius:4px;overflow:hidden}
+.stat{background:#171210;padding:12px;text-align:center}
+.stat-n{font-size:26px;color:#cba882}
+.stat-l{font-size:8px;letter-spacing:3px;color:#5a4838;margin-top:3px}
+.search-row{display:flex;gap:8px;margin-bottom:12px}
+.search{background:#100d0a;border:1px solid #2e1e10;padding:9px 13px;color:#cba882;font-family:monospace;font-size:13px;flex:1;outline:none;border-radius:4px}
+.search::placeholder{color:#3e2e20}
+.search:focus{border-color:#5a3a20}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.fbtn{border:1px solid #2e1e10;background:transparent;color:#7a6650;font-family:monospace;font-size:9px;letter-spacing:2px;padding:5px 10px;cursor:pointer;border-radius:4px;transition:all .2s}
+.fbtn:hover{border-color:#7a6650;color:#cba882}
+.fbtn.on{border-color:#b03025;color:#b03025}
+.acts{display:flex;gap:8px;margin-bottom:12px}
+.abtn{border:1px solid #2e1e10;background:transparent;color:#7a6650;font-family:monospace;font-size:10px;letter-spacing:2px;padding:7px 14px;cursor:pointer;border-radius:4px;transition:all .2s}
+.abtn:hover{border-color:#cba882;color:#cba882}
+.abtn.new-btn{border-color:#5a3a20;color:#b07050}
+.abtn.new-btn:hover{border-color:#b03025;color:#d4624a}
+.sort-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:11px;color:#5a4838}
+.sselect{background:#100d0a;border:1px solid #2e1e10;color:#cba882;font-family:monospace;font-size:11px;padding:5px 8px;border-radius:4px;flex:1;outline:none}
+.rcount{font-size:10px;color:#5a4838;white-space:nowrap}
+.card{background:#100d0a;border:1px solid #2e1e10;border-radius:4px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start;transition:border-color .2s}
+.card:hover{border-color:#4a3020}
+.card-left{flex:1;min-width:0}
+.card-title{font-size:14px;color:#cba882;letter-spacing:1px;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-meta{font-size:10px;color:#5a4838;letter-spacing:1px;margin-bottom:4px}
+.card-desc{font-size:11px;color:#7a6650;line-height:1.5;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:400px}
+.cat-pill{display:inline-block;border:1px solid #2e1e10;padding:2px 8px;font-size:8px;letter-spacing:2px;color:#7a6650;border-radius:3px}
+.status-pill{display:inline-block;padding:2px 8px;font-size:8px;letter-spacing:2px;border-radius:3px;border:1px solid}
+.s-complete{color:#3a8a5a;border-color:#2a5a3a}
+.s-progress{color:#b09030;border-color:#7a6020}
+.s-pending{color:#5a4838;border-color:#3a2818}
+.card-btns{display:flex;gap:6px;align-items:center;margin-left:12px;flex-shrink:0}
+.btn-edit{background:transparent;border:1px solid #2e1e10;color:#5a4838;font-size:10px;padding:5px 10px;cursor:pointer;border-radius:4px;font-family:monospace;letter-spacing:1px;transition:all .2s}
+.btn-edit:hover{border-color:#b03025;color:#cba882;background:rgba(176,48,37,0.08)}
+.btn-del{background:transparent;border:1px solid #2e1e10;color:#5a4838;font-size:10px;padding:5px 10px;cursor:pointer;border-radius:4px;font-family:monospace;letter-spacing:1px;transition:all .2s}
+.btn-del:hover{border-color:#b03025;color:#b03025;background:rgba(176,48,37,0.12)}
+.empty{text-align:center;color:#3e2e20;font-size:11px;letter-spacing:2px;padding:40px 0}
+.modal-bg{display:none;position:absolute;inset:0;background:rgba(8,5,3,0.92);border-radius:8px;z-index:20;align-items:flex-start;justify-content:center;padding:30px 20px;min-height:600px}
+.modal-bg.open{display:flex}
+.modal{background:#171210;border:1px solid #b03025;border-radius:6px;width:100%;max-width:560px;padding:24px 26px}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;border-bottom:1px solid #2e1e10;padding-bottom:12px}
+.modal-title{font-size:13px;letter-spacing:3px;color:#b03025;text-transform:uppercase}
+.modal-close{background:transparent;border:none;color:#5a4838;font-size:18px;cursor:pointer;font-family:monospace;padding:0 4px;line-height:1}
+.modal-close:hover{color:#cba882}
+.field-group{margin-bottom:14px}
+.field-label{font-size:9px;letter-spacing:3px;color:#7a6650;margin-bottom:5px;display:block;text-transform:uppercase}
+.field-input{background:#100d0a;border:1px solid #2e1e10;color:#cba882;font-family:monospace;font-size:12px;padding:8px 11px;width:100%;border-radius:4px;outline:none;transition:border-color .2s}
+.field-input:focus{border-color:#7a4030}
+.field-textarea{background:#100d0a;border:1px solid #2e1e10;color:#cba882;font-family:monospace;font-size:12px;padding:8px 11px;width:100%;border-radius:4px;outline:none;resize:vertical;min-height:80px;transition:border-color .2s;line-height:1.5}
+.field-textarea:focus{border-color:#7a4030}
+.field-select{background:#100d0a;border:1px solid #2e1e10;color:#cba882;font-family:monospace;font-size:12px;padding:8px 11px;width:100%;border-radius:4px;outline:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;border-top:1px solid #2e1e10;padding-top:14px}
+.btn-save{background:#b03025;border:none;color:#f0d8c8;font-family:monospace;font-size:10px;letter-spacing:2px;padding:8px 20px;cursor:pointer;border-radius:4px;transition:background .2s}
+.btn-save:hover{background:#8a2218}
+.btn-cancel{background:transparent;border:1px solid #2e1e10;color:#7a6650;font-family:monospace;font-size:10px;letter-spacing:2px;padding:8px 20px;cursor:pointer;border-radius:4px;transition:all .2s}
+.btn-cancel:hover{border-color:#7a6650;color:#cba882}
+.confirm-bg{display:none;position:absolute;inset:0;background:rgba(8,5,3,0.92);border-radius:8px;z-index:30;align-items:center;justify-content:center;min-height:600px}
+.confirm-bg.open{display:flex}
+.confirm-box{background:#171210;border:1px solid #b03025;padding:28px 32px;text-align:center;border-radius:6px;max-width:300px}
+.confirm-ttl{font-size:12px;letter-spacing:3px;color:#b03025;margin-bottom:8px;text-transform:uppercase}
+.confirm-txt{font-size:11px;color:#7a6650;margin-bottom:18px;line-height:1.7}
+.confirm-name{color:#cba882}
+.confirm-btns{display:flex;gap:10px;justify-content:center}
+.tag-danger{font-size:11px;color:#b03025;letter-spacing:1px}
+.section-sep{border:none;border-top:1px solid #2e1e10;margin:12px 0}
+</style>
+
+<div class="app" id="app">
+  <div class="lbl-top">Corps des Pourfendeurs de Démons — Division Scientifique</div>
+  <div class="main-title">Archives <span class="red">Scientifiques</span></div>
+  <div class="jp">科 学 実 験 記 録 · 鬼 殺 隊 · 科 学 部</div>
+  <div class="badge-wrap"><span class="badge">Registre Officiel</span></div>
+  <hr class="divider">
+
+  <div class="stats" id="stats"></div>
+
+  <div class="search-row">
+    <input class="search" id="search" placeholder="Rechercher une archive..." oninput="render()">
+  </div>
+
+  <div class="filters" id="filters"></div>
+
+  <div class="acts">
+    <button class="abtn new-btn" onclick="openModal()">+ Nouvelle fiche</button>
+    <button class="abtn">⚙ Configurer</button>
+  </div>
+
+  <div class="sort-row">
+    <span>Trier par :</span>
+    <select class="sselect" id="sort" onchange="render()">
+      <option>Date (récent)</option>
+      <option>Date (ancien)</option>
+      <option>Titre A–Z</option>
+      <option>Statut</option>
+      <option>Auteur</option>
+    </select>
+    <span class="rcount" id="rcount"></span>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="modal-bg" id="modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="modal-title">Nouvelle fiche</span>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Titre de l'expérience</label>
+        <input class="field-input" id="f-title" placeholder="Ex: Analyse du venin de démone araignée...">
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label class="field-label">Auteur / Chercheur</label>
+          <input class="field-input" id="f-author" placeholder="Nom du chercheur">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Date</label>
+          <input class="field-input" id="f-date" type="date">
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label class="field-label">Catégorie</label>
+          <select class="field-select" id="f-cat">
+            <option>POISON / VENIN</option>
+            <option>BIOLOGIE DÉMON</option>
+            <option>RESPIRATION / SOUFFLE</option>
+            <option>MÉDECINE / ANTIDOTE</option>
+            <option>AUTRE</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Statut</label>
+          <select class="field-select" id="f-status">
+            <option>EN ATTENTE</option>
+            <option>EN COURS</option>
+            <option>COMPLÈTE</option>
+          </select>
+        </div>
+      </div>
+      <hr class="section-sep">
+      <div class="field-group">
+        <label class="field-label">Description / Résumé</label>
+        <textarea class="field-textarea" id="f-desc" placeholder="Décrire l'objet de l'expérience, les conditions, les spécimens..."></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Observations</label>
+        <textarea class="field-textarea" id="f-obs" placeholder="Résultats observés, anomalies, données mesurées..."></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Conclusions & notes</label>
+        <textarea class="field-textarea" id="f-notes" placeholder="Conclusions, recommandations, suites à donner..."></textarea>
+      </div>
+      <hr class="section-sep">
+      <div class="two-col">
+        <div class="field-group">
+          <label class="field-label">Niveau de danger</label>
+          <select class="field-select" id="f-danger">
+            <option>Faible</option>
+            <option>Modéré</option>
+            <option>Élevé</option>
+            <option>Extrême</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Spécimen / Sujet</label>
+          <input class="field-input" id="f-specimen" placeholder="Ex: Démone Araignée, Oni...">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+        <button class="btn-save" onclick="saveArchive()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="confirm-bg" id="confirm">
+    <div class="confirm-box">
+      <div class="confirm-ttl">Suppression</div>
+      <div class="confirm-txt">Supprimer définitivement<br><span class="confirm-name" id="cname"></span> ?<br><span class="tag-danger">Action irréversible.</span></div>
+      <div class="confirm-btns">
+        <button class="btn-cancel" onclick="closeConfirm()">Annuler</button>
+        <button class="btn-save" onclick="doDelete()">Supprimer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATS=['TOUS','POISON / VENIN','BIOLOGIE DÉMON','RESPIRATION / SOUFFLE','MÉDECINE / ANTIDOTE','AUTRE'];
+let archives=[
+  {id:1,title:'Analyse du venin de démone araignée',author:'Aoi Kanzaki',date:'1912-03-14',category:'POISON / VENIN',status:'COMPLÈTE',desc:"Étude approfondie du venin extrait d'une démone araignée capturée dans la forêt d'Asakusa.",obs:'Neurotoxine à action rapide. Dégradation cellulaire en 3h. Résistance aux antidotes classiques.',notes:'Nécessite un antidote spécifique. Recherche complémentaire conseillée.',danger:'Élevé',specimen:'Démone Araignée'},
+];
+let filterActive='TOUS';
+let editId=null;
+let deleteId=null;
+let nextId=2;
+
+function statusClass(s){return s==='COMPLÈTE'?'s-complete':s==='EN COURS'?'s-progress':'s-pending'}
+
+function filtered(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const sort=document.getElementById('sort').value;
+  let r=archives.filter(a=>{
+    if(filterActive!=='TOUS'&&a.category!==filterActive)return false;
+    if(q&&!a.title.toLowerCase().includes(q)&&!a.author.toLowerCase().includes(q)&&!(a.desc||'').toLowerCase().includes(q))return false;
+    return true;
+  });
+  if(sort==='Date (récent)')r.sort((a,b)=>b.date.localeCompare(a.date));
+  else if(sort==='Date (ancien)')r.sort((a,b)=>a.date.localeCompare(b.date));
+  else if(sort==='Titre A–Z')r.sort((a,b)=>a.title.localeCompare(b.title));
+  else if(sort==='Statut')r.sort((a,b)=>a.status.localeCompare(b.status));
+  else if(sort==='Auteur')r.sort((a,b)=>a.author.localeCompare(b.author));
+  return r;
+}
+
+function renderStats(){
+  const t=archives.length,ec=archives.filter(a=>a.status==='EN COURS').length,co=archives.filter(a=>a.status==='COMPLÈTE').length,ea=archives.filter(a=>a.status==='EN ATTENTE').length;
+  document.getElementById('stats').innerHTML=[[t,'Expériences'],[ec,'En cours'],[co,'Complètes'],[ea,'En attente']].map(([n,l])=>`<div class="stat"><div class="stat-n">${n}</div><div class="stat-l">${l}</div></div>`).join('');
+}
+
+function renderFilters(){
+  document.getElementById('filters').innerHTML=CATS.map(c=>`<button class="fbtn${filterActive===c?' on':''}" onclick="setFilter('${c}')">${c}</button>`).join('');
+}
+
+function renderList(){
+  const list=filtered();
+  document.getElementById('rcount').textContent=list.length+' résultat'+(list.length>1?'s':'');
+  if(!list.length){document.getElementById('list').innerHTML='<div class="empty">— Aucune archive trouvée —</div>';return;}
+  document.getElementById('list').innerHTML=list.map(a=>`
+    <div class="card">
+      <div class="card-left">
+        <div class="card-title">${a.title}</div>
+        <div class="card-meta">Auteur : ${a.author} &nbsp;·&nbsp; ${a.date}${a.specimen?' &nbsp;·&nbsp; Spécimen : '+a.specimen:''}</div>
+        ${a.desc?`<div class="card-desc">${a.desc}</div>`:''}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px">
+          <span class="cat-pill">${a.category}</span>
+          <span class="status-pill ${statusClass(a.status)}">${a.status}</span>
+          ${a.danger?`<span class="status-pill" style="color:#7a5030;border-color:#4a3020">DANGER : ${a.danger}</span>`:''}
+        </div>
+      </div>
+      <div class="card-btns">
+        <button class="btn-edit" onclick="openEdit(${a.id})">✎ Modifier</button>
+        <button class="btn-del" onclick="askDelete(${a.id},'${a.title.replace(/'/g,"\\'").replace(/"/g,"&quot;")}')">✕ Suppr.</button>
+      </div>
+    </div>`).join('');
+}
+
+function render(){renderStats();renderFilters();renderList();}
+function setFilter(f){filterActive=f;render();}
+
+function openModal(id){
+  editId=id||null;
+  const a=id?archives.find(x=>x.id===id):null;
+  document.getElementById('modal-title').textContent=id?'Modifier la fiche':'Nouvelle fiche';
+  document.getElementById('f-title').value=a?a.title:'';
+  document.getElementById('f-author').value=a?a.author:'';
+  document.getElementById('f-date').value=a?a.date:new Date().toISOString().slice(0,10);
+  document.getElementById('f-cat').value=a?a.category:'POISON / VENIN';
+  document.getElementById('f-status').value=a?a.status:'EN ATTENTE';
+  document.getElementById('f-desc').value=a?(a.desc||''):'';
+  document.getElementById('f-obs').value=a?(a.obs||''):'';
+  document.getElementById('f-notes').value=a?(a.notes||''):'';
+  document.getElementById('f-danger').value=a?(a.danger||'Faible'):'Faible';
+  document.getElementById('f-specimen').value=a?(a.specimen||''):'';
+  document.getElementById('modal').classList.add('open');
+}
+
+function openEdit(id){openModal(id);}
+function closeModal(){document.getElementById('modal').classList.remove('open');editId=null;}
+
+function saveArchive(){
+  const t=document.getElementById('f-title').value.trim();
+  if(!t)return;
+  const data={
+    title:t,
+    author:document.getElementById('f-author').value.trim()||'Corps Scientifique',
+    date:document.getElementById('f-date').value||new Date().toISOString().slice(0,10),
+    category:document.getElementById('f-cat').value,
+    status:document.getElementById('f-status').value,
+    desc:document.getElementById('f-desc').value.trim(),
+    obs:document.getElementById('f-obs').value.trim(),
+    notes:document.getElementById('f-notes').value.trim(),
+    danger:document.getElementById('f-danger').value,
+    specimen:document.getElementById('f-specimen').value.trim(),
+  };
+  if(editId){
+    const i=archives.findIndex(a=>a.id===editId);
+    if(i>-1)archives[i]={...archives[i],...data};
+  }else{
+    archives.unshift({id:nextId++,...data});
+  }
+  closeModal();render();
+}
+
+function askDelete(id,name){
+  deleteId=id;
+  document.getElementById('cname').textContent='"'+name+'"';
+  document.getElementById('confirm').classList.add('open');
+}
+function closeConfirm(){deleteId=null;document.getElementById('confirm').classList.remove('open');}
+function doDelete(){archives=archives.filter(a=>a.id!==deleteId);closeConfirm();render();}
+
+render();
+</script>
